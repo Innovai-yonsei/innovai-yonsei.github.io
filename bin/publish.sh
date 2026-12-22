@@ -41,13 +41,14 @@ git push origin main
 # 4. Watch the Deploy site workflow
 echo "Waiting for GitHub Actions 'Deploy site' workflow to start..."
 sleep 4
-RUN_ID="$("$GH_BIN" run list --workflow=deploy.yml --branch=main --limit=1 --json databaseId --jq '.[0].databaseId')"
+REPO="Innovai-yonsei/innovai-yonsei.github.io"
+RUN_ID="$("$GH_BIN" run list -R "$REPO" --workflow=deploy.yml --branch=main --limit=1 --json databaseId --jq '.[0].databaseId')"
 if [[ -n "$RUN_ID" && "$RUN_ID" != "null" ]]; then
   echo "Watching workflow run $RUN_ID..."
-  "$GH_BIN" run watch "$RUN_ID" --exit-status
+  "$GH_BIN" run watch "$RUN_ID" -R "$REPO" --exit-status
 else
   echo "Could not find workflow run ID automatically. Check with:"
-  echo "  GH_CONFIG_DIR=$GH_CONFIG_DIR $GH_BIN run list --workflow=deploy.yml"
+  echo "  GH_CONFIG_DIR=$GH_CONFIG_DIR $GH_BIN run list -R $REPO --workflow=deploy.yml"
   exit 1
 fi
 
