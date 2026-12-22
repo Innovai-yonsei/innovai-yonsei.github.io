@@ -154,6 +154,11 @@ ninja.data = [{
           description: "",
           section: "News",handler: () => {
               window.location.href = "/news/announcement_4/";
+            },},{id: "projects-26-2-orientation",
+          title: '26-2 Orientation',
+          description: "2026/12/22 (Tue) 17:00 D407",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/10_project/";
             },},{id: "projects-kickoff-meeting",
           title: 'Kickoff Meeting',
           description: "2025/02/17 (Mon) 14:00 D403",
