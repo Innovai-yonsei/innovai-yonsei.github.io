@@ -2,56 +2,58 @@
 layout: default
 ---
 
-<!-- Section 1: Full-Bleed Interactive Hero -->
-<section class="innovai-hero" id="top">
-  <canvas id="innovai-hero-canvas" data-mode="neural-flow" aria-hidden="true"></canvas>
+<!-- Fixed Interactive Background Layer (sits behind the entire main page) -->
+<div class="innovai-bg-fixed" aria-hidden="true">
+  <canvas id="innovai-hero-canvas" data-mode="neural-flow"></canvas>
+</div>
 
-  <div class="innovai-hero-content">
-    {% if page.profile and page.profile.image %}
-      <div class="innovai-logo-wrap" data-tilt-logo>
-        <img
-          src="{{ page.profile.image | prepend: '/assets/img/' | relative_url | bust_file_cache }}"
-          alt="InnovAI Logo"
-          class="innovai-logo-img"
-        >
-      </div>
-    {% endif %}
-
-    <div>
-      <span class="innovai-hero-badge">Yonsei University · College of Engineering</span>
-    </div>
-
-    <h1 class="innovai-hero-title">
-      {% if site.title == 'blank' %}
-        {{ site.first_name }}
-      {% else %}
-        {{ site.title }}
+<!-- Foreground Main Content -->
+<div class="innovai-foreground">
+  <!-- Compact Main Hero -->
+  <section class="innovai-hero" id="top">
+    <div class="innovai-hero-content">
+      {% if page.profile and page.profile.image %}
+        <div class="innovai-logo-wrap" data-tilt-logo>
+          <img
+            src="{{ page.profile.image | prepend: '/assets/img/' | relative_url | bust_file_cache }}"
+            alt="InnovAI Logo"
+            class="innovai-logo-img"
+          >
+        </div>
       {% endif %}
-    </h1>
 
-    <p class="innovai-hero-catchphrase">{{ page.subtitle }}</p>
-    <p class="innovai-hero-subtitle">Official AI Club of the College of Engineering</p>
-
-    {% if page.topics %}
-      <div class="innovai-topics" aria-label="Key Research Topics">
-        {% for topic in page.topics %}
-          <span class="innovai-topic-pill">{{ topic }}</span>
-        {% endfor %}
+      <div>
+        <span class="innovai-hero-badge">Yonsei University · College of Engineering</span>
       </div>
-    {% endif %}
 
-    <a href="#notices" class="innovai-scroll-cue" data-smooth-scroll>
-      <span>Scroll to explore</span>
-      <span>↓</span>
-    </a>
-  </div>
-</section>
+      <h1 class="innovai-hero-title">
+        {% if site.title == 'blank' %}
+          {{ site.first_name }}
+        {% else %}
+          {{ site.title }}
+        {% endif %}
+      </h1>
 
-<!-- Main Content Sections -->
-<div class="innovai-main-sections">
-  <!-- Section 2: Latest Notices -->
+      <p class="innovai-hero-catchphrase">{{ page.subtitle }}</p>
+
+      {% if page.topics %}
+        <div class="innovai-topics" aria-label="Key Research Topics">
+          {% for topic in page.topics %}
+            <span class="innovai-topic-pill">{{ topic }}</span>
+          {% endfor %}
+        </div>
+      {% endif %}
+
+      <a href="#notices" class="innovai-scroll-cue" data-smooth-scroll>
+        <span>Notices</span>
+        <span>↓</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- Scroll Down: Notices -->
   {% if page.announcements and page.announcements.enabled %}
-    <section class="innovai-section reveal-on-scroll" id="notices">
+    <section class="innovai-main-sections reveal-on-scroll" id="notices">
       <div class="innovai-section-header">
         <h2 class="innovai-section-title">Notices</h2>
         <a href="{{ '/notice/' | relative_url }}" class="innovai-section-link">All Notices →</a>
@@ -76,133 +78,4 @@ layout: default
       {% endif %}
     </section>
   {% endif %}
-
-  <!-- Section 3: Explore InnovAI (3-Column Bento Portal Banner) -->
-  <section class="innovai-section reveal-on-scroll" id="explore">
-    <div class="innovai-section-header">
-      <h2 class="innovai-section-title">Explore InnovAI</h2>
-      <span class="innovai-section-link" style="cursor: default;">Quick Access</span>
-    </div>
-
-    {% assign total_news = site.news | size %}
-    {% assign latest_news = site.news | last %}
-    {% assign total_posts = site.posts | size %}
-    {% assign latest_post = site.posts | first %}
-    {% assign club_photos = site.projects | where_exp: "p", "p.category == 'Meeting' or p.category == 'Seminar'" %}
-    {% assign total_photos = club_photos | size %}
-    {% assign latest_photo = club_photos | last %}
-
-    <div class="innovai-bento-grid">
-      <!-- Notice Banner Card -->
-      <a href="{{ '/notice/' | relative_url }}" class="innovai-bento-card" data-spotlight>
-        <div>
-          <div class="innovai-bento-top">
-            <span class="innovai-bento-kicker">01 / Notice</span>
-            <span class="innovai-bento-count">{{ total_news }} posts</span>
-          </div>
-          <div class="innovai-bento-title">Announcements</div>
-          <p class="innovai-bento-desc">
-            {% if latest_news %}
-              Latest: {{ latest_news.title }}
-            {% else %}
-              Club schedules, orientations, and updates.
-            {% endif %}
-          </p>
-        </div>
-        <span class="innovai-bento-cta">View Notices →</span>
-      </a>
-
-      <!-- Seminar Banner Card -->
-      <a href="{{ '/seminar/' | relative_url }}" class="innovai-bento-card" data-spotlight>
-        <div>
-          <div class="innovai-bento-top">
-            <span class="innovai-bento-kicker">02 / Seminar</span>
-            <span class="innovai-bento-count">{{ total_posts }} talks</span>
-          </div>
-          <div class="innovai-bento-title">AI Seminars</div>
-          <p class="innovai-bento-desc">
-            {% if latest_post %}
-              Latest: {{ latest_post.title }}
-            {% else %}
-              Weekly paper reviews and technical deep dives.
-            {% endif %}
-          </p>
-        </div>
-        <span class="innovai-bento-cta">Browse Seminars →</span>
-      </a>
-
-      <!-- Photos Banner Card -->
-      <a href="{{ '/photos/' | relative_url }}" class="innovai-bento-card" data-spotlight>
-        <div>
-          <div class="innovai-bento-top">
-            <span class="innovai-bento-kicker">03 / Photos</span>
-            <span class="innovai-bento-count">{{ total_photos }} albums</span>
-          </div>
-          <div class="innovai-bento-title">Activity Gallery</div>
-          {% if latest_photo and latest_photo.img %}
-            <img
-              src="{{ latest_photo.img | relative_url }}"
-              alt="{{ latest_photo.title }}"
-              class="innovai-bento-thumb"
-              loading="lazy"
-            >
-          {% else %}
-            <p class="innovai-bento-desc">Moments from orientations, seminars, and club events.</p>
-          {% endif %}
-        </div>
-        <span class="innovai-bento-cta">Open Gallery →</span>
-      </a>
-    </div>
-  </section>
-
-  <!-- Section 4: Latest Seminars -->
-  {% if page.latest_posts and page.latest_posts.enabled %}
-    <section class="innovai-section reveal-on-scroll" id="seminars">
-      <div class="innovai-section-header">
-        <h2 class="innovai-section-title">Latest Seminars</h2>
-        <a href="{{ '/seminar/' | relative_url }}" class="innovai-section-link">All Seminars →</a>
-      </div>
-
-      {% assign post_limit = page.latest_posts.limit | default: 3 %}
-      <div class="innovai-seminar-grid">
-        {% for item in site.posts limit: post_limit %}
-          <a href="{{ item.url | relative_url }}" class="innovai-seminar-card">
-            <div>
-              <div class="innovai-seminar-date">{{ item.date | date: '%b %d, %Y' }}</div>
-              <div class="innovai-seminar-title">{{ item.title }}</div>
-              <div class="innovai-seminar-excerpt">
-                {{ item.description | default: item.excerpt | strip_html | truncate: 95 }}
-              </div>
-            </div>
-            <span class="innovai-seminar-more">Read summary →</span>
-          </a>
-        {% endfor %}
-      </div>
-    </section>
-  {% endif %}
-
-  <!-- Section 5: Compact About & Contact -->
-  <section class="innovai-section reveal-on-scroll" id="about">
-    <div class="innovai-section-header">
-      <h2 class="innovai-section-title">About InnovAI</h2>
-    </div>
-
-    <div class="innovai-about-card">
-      <div class="innovai-about-text">
-        {{ content }}
-        <div class="innovai-activity-chips">
-          <span class="innovai-activity-chip">Weekly AI Seminars</span>
-          <span class="innovai-activity-chip">Small-Group Study Sessions</span>
-          <span class="innovai-activity-chip">Industry Guest Lectures</span>
-        </div>
-      </div>
-
-      <div>
-        <a href="mailto:innovai.yonsei@gmail.com" class="innovai-contact-btn">
-          <span>Contact InnovAI</span>
-          <span>↗</span>
-        </a>
-      </div>
-    </div>
-  </section>
 </div>

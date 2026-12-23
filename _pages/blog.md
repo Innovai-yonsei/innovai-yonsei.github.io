@@ -42,26 +42,25 @@ pagination:
           {% assign tag_name = tag %}
           {% assign tag_image = site.data.tag_images[tag] %}
         {% endif %}
-        {% if tag_image == nil %}
-          {% assign tag_image = "/assets/images/placeholder.jpg" %}
-        {% endif %}
         <a href="{{ tag_name | slugify | prepend: '/blog/tag/' | relative_url }}" class="text-decoration-none">
-          <div class="card h-100">
-            <img src="{{ tag_image | relative_url }}" class="card-img-top" alt="{{ tag_name }}">
-            <div class="card-body text-center">
+          <div class="card h-100 innovai-tag-card">
+            {% if tag_image %}
+              <img src="{{ tag_image | relative_url }}" class="card-img-top" alt="{{ tag_name }}">
+            {% endif %}
+            <div class="card-body text-center d-flex flex-column justify-content-center align-items-center py-4">
               {% case tag_name %}
-                {% when 'Gen2D' %}
-                  <i class="fa-solid fa-image fa-2x"></i>
-                {% when 'Gen3D' %}
-                  <i class="fa-solid fa-cube fa-2x"></i>
-                {% when 'Avatar' %}
-                  <i class="fa-solid fa-user-circle fa-2x"></i>
-                {% when 'Video' %}
-                  <i class="fa-solid fa-video fa-2x"></i>
+                {% when 'LLM' %}
+                  <i class="fa-solid fa-brain fa-2x mb-2 text-info"></i>
+                {% when 'Vision' %}
+                  <i class="fa-solid fa-eye fa-2x mb-2 text-info"></i>
+                {% when 'Robotics / Physical AI' %}
+                  <i class="fa-solid fa-robot fa-2x mb-2 text-info"></i>
+                {% when 'RL' %}
+                  <i class="fa-solid fa-diagram-project fa-2x mb-2 text-info"></i>
                 {% else %}
-                  <i class="fa-solid fa-hashtag fa-2x"></i>
+                  <i class="fa-solid fa-hashtag fa-2x mb-2 text-info"></i>
               {% endcase %}
-              <h5 class="card-title mt-2">{{ tag_name }}</h5>
+              <h5 class="card-title mt-1 mb-0">{{ tag_name }}</h5>
             </div>
           </div>
         </a>

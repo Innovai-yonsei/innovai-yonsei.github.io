@@ -1,6 +1,6 @@
 ---
 layout: page
-title: Kickoff Meeting
+title: 25-1 Orientation
 description: 2025/02/17 (Mon) 14:00 D403
 img: assets/img/250217.png
 importance: 1

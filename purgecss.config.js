@@ -8,6 +8,8 @@ module.exports = {
     "navbar-scrolled",
     "spotlight-active",
     "reveal-on-scroll",
+    "innovai-bg-fixed",
+    "innovai-foreground",
     "innovai-hero",
     "innovai-navbar",
     "innovai-bento-card",

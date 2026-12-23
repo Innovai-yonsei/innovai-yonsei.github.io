@@ -1,10 +1,10 @@
 ---
 layout: page
-title: "March : Week 1 Seminar"
+title: "2025 March Week1"
 description: 2025/03/07 (Fri) 15:00 D404
 img: assets/img/250307.png
 importance: 1
-category: Seminar
+category: 25-1 Seminar
 related_publications: false
 ---
 

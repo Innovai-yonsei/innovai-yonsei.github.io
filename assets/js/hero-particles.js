@@ -37,9 +37,8 @@
   }
 
   function resize() {
-    const rect = canvas.parentElement ? canvas.parentElement.getBoundingClientRect() : { width: window.innerWidth, height: window.innerHeight };
-    width = rect.width || window.innerWidth;
-    height = rect.height || window.innerHeight;
+    width = window.innerWidth;
+    height = window.innerHeight;
     dpr = clamp(window.devicePixelRatio || 1, 1, 2);
 
     canvas.width = Math.floor(width * dpr);

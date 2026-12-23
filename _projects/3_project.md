@@ -1,10 +1,10 @@
 ---
 layout: page
-title: "March : Week 2 Seminar"
+title: "2025 March Week2"
 description: 2025/03/13 (Thu) 19:00 D407
 img: assets/img/250313.png
 importance: 1
-category: Seminar
+category: 25-1 Seminar
 related_publications: false
 ---
 

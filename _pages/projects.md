@@ -5,7 +5,7 @@ permalink: /photos/
 description: Sharing photos from various events and seminars.
 nav: true
 nav_order: 3
-display_categories: [Meeting, Seminar]
+display_categories: [Meeting, 25-1 Seminar, 26-2 Seminar]
 horizontal: false
 ---
 
@@ -30,9 +30,15 @@ horizontal: false
   </div>
   {% else %}
   <div class="row row-cols-1 row-cols-md-3">
-    {% for project in sorted_projects %}
-      {% include projects.liquid %}
-    {% endfor %}
+    {% if sorted_projects.size > 0 %}
+      {% for project in sorted_projects %}
+        {% include projects.liquid %}
+      {% endfor %}
+    {% else %}
+      <div class="col-12">
+        <p class="text-muted">Upcoming {{ category }} photos will be posted here.</p>
+      </div>
+    {% endif %}
   </div>
   {% endif %}
   {% endfor %}
@@ -56,9 +62,15 @@ horizontal: false
   </div>
   {% else %}
   <div class="row row-cols-1 row-cols-md-3">
-    {% for project in sorted_projects %}
-      {% include projects.liquid %}
-    {% endfor %}
+    {% if sorted_projects.size > 0 %}
+      {% for project in sorted_projects %}
+        {% include projects.liquid %}
+      {% endfor %}
+    {% else %}
+      <div class="col-12">
+        <p class="text-muted">Upcoming {{ category }} photos will be posted here.</p>
+      </div>
+    {% endif %}
   </div>
   {% endif %}
 {% endif %}
