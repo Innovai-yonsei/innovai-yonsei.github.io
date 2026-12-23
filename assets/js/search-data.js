@@ -1,8 +1,8 @@
 // get the ninja-keys element
 const ninja = document.querySelector('ninja-keys');
 
-// add the home and posts menu items
-ninja.data = [{
+// store full search index separately so opening modal shows only the search input
+window.__innovaiSearchData = [{
     id: "nav-about",
     title: "About",
     section: "Navigation",
@@ -23,6 +23,13 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/seminar/index.html";
           },
+        },{id: "nav-tech-blog",
+          title: "Tech Blog",
+          description: "Engineering notes, research deep-dives, and build logs by InnovAI members.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/tech-blog/";
+          },
         },{id: "nav-photos",
           title: "Photos",
           description: "Sharing photos from various events and seminars.",
@@ -35,7 +42,8 @@ ninja.data = [{
         title: "SimCLR",
       
       description: "A Simple Framework for Contrastive Learning of Visual Representations",
-      section: "Posts",
+      keywords: "Vision",
+      section: "Seminars",
       handler: () => {
         
           window.location.href = "/blog/2025/SimCLR/";
@@ -46,7 +54,8 @@ ninja.data = [{
         title: "CLIP",
       
       description: "Learning Transferable Visual Models From Natural Language Supervision",
-      section: "Posts",
+      keywords: "Vision LLM",
+      section: "Seminars",
       handler: () => {
         
           window.location.href = "/blog/2025/CLIP/";
@@ -57,7 +66,8 @@ ninja.data = [{
         title: "SayCan",
       
       description: "Do As I Can, Not As I Say: Grounding Language in Robotic Affordances",
-      section: "Posts",
+      keywords: "Robotics LLM",
+      section: "Seminars",
       handler: () => {
         
           window.location.href = "/blog/2025/SayCan/";
@@ -68,7 +78,8 @@ ninja.data = [{
         title: "R3M",
       
       description: "R3M: A Universal Visual Representation for Robot Manipulation",
-      section: "Posts",
+      keywords: "Robotics Vision",
+      section: "Seminars",
       handler: () => {
         
           window.location.href = "/blog/2025/R3M/";
@@ -79,7 +90,8 @@ ninja.data = [{
         title: "Perceptual Loss",
       
       description: "Perceptual Losses for Real-Time Style Transfer and Super-Resolution",
-      section: "Posts",
+      keywords: "Vision",
+      section: "Seminars",
       handler: () => {
         
           window.location.href = "/blog/2025/PerceptualLoss/";
@@ -90,7 +102,8 @@ ninja.data = [{
         title: "StyleAligned",
       
       description: "Style Aligned Image Generation via Shared Attention",
-      section: "Posts",
+      keywords: "Vision",
+      section: "Seminars",
       handler: () => {
         
           window.location.href = "/blog/2025/StyleAligned/";
@@ -101,7 +114,8 @@ ninja.data = [{
         title: "FaceWarehouse",
       
       description: "FaceWarehouse: a 3D Facial Expression Database for Visual Computing",
-      section: "Posts",
+      keywords: "Vision",
+      section: "Seminars",
       handler: () => {
         
           window.location.href = "/blog/2025/FaceWarehouse/";
@@ -112,7 +126,8 @@ ninja.data = [{
         title: "FLAME Model",
       
       description: "Learning a model of facial shape and expression from 4D scans",
-      section: "Posts",
+      keywords: "Vision",
+      section: "Seminars",
       handler: () => {
         
           window.location.href = "/blog/2025/FLAME_Model/";
@@ -123,7 +138,8 @@ ninja.data = [{
         title: "LRM",
       
       description: "LRM Large Reconstruction Model for Single Image to 3D",
-      section: "Posts",
+      keywords: "Vision",
+      section: "Seminars",
       handler: () => {
         
           window.location.href = "/blog/2025/LRM/";
@@ -240,3 +256,4 @@ ninja.data = [{
           window.open("https://www.alberteinstein.com/", "_blank");
         },
       },];
+ninja.data = [];
