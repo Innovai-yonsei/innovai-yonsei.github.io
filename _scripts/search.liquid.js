@@ -4,8 +4,8 @@ permalink: /assets/js/search-data.js
 // get the ninja-keys element
 const ninja = document.querySelector('ninja-keys');
 
-// add the home and posts menu items
-ninja.data = [
+// store full search index separately so opening modal shows only the search input
+window.__innovaiSearchData = [
   {%- for page in site.pages -%}
     {%- if page.permalink == '/' -%}{%- assign about_title = page.title | strip -%}{%- endif -%}
   {%- endfor -%}
@@ -64,7 +64,8 @@ ninja.data = [
         title: "{{ title | truncatewords: 13 }}",
       {% endif %}
       description: "{{ post.description | strip_html | strip_newlines | escape | strip }}",
-      section: "Posts",
+      keywords: "{{ post.tags | join: ' ' | escape }}",
+      section: "Seminars",
       handler: () => {
         {% if post.redirect == blank %}
           window.location.href = "{{ post.url | relative_url }}";
@@ -325,3 +326,4 @@ ninja.data = [
     },
   {%- endif -%}
 ];
+ninja.data = [];

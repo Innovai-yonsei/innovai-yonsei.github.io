@@ -1,0 +1,51 @@
+---
+layout: default
+---
+
+<article class="innovai-tech-article">
+  <div class="innovai-tech-article-nav">
+    <a href="{{ '/tech-blog/' | relative_url }}" class="innovai-section-link">← Back to Tech Blog</a>
+  </div>
+
+  <header class="innovai-tech-article-header">
+    <div class="innovai-tech-meta-row">
+      {% if page.tags %}
+        {% for tag in page.tags %}
+          <span class="innovai-tech-tag">{{ tag }}</span>
+        {% endfor %}
+      {% endif %}
+      <span class="innovai-tech-dot">·</span>
+      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%b %d, %Y' }}</time>
+      <span class="innovai-tech-dot">·</span>
+      {% assign words = content | number_of_words %}
+      {% assign mins = words | divided_by: 200 | plus: 1 %}
+      <span>{{ mins }} min read</span>
+    </div>
+
+    <h1 class="innovai-tech-article-title">{{ page.title }}</h1>
+
+    {% if page.description %}
+      <p class="innovai-tech-article-desc">{{ page.description }}</p>
+    {% endif %}
+
+    {% if page.author %}
+      <div class="innovai-tech-author-bar">
+        <span class="innovai-tech-author-avatar">{{ page.author | slice: 0, 1 | upcase }}</span>
+        <div>
+          <div class="innovai-tech-author-name">{{ page.author }}</div>
+          {% if page.author_role %}
+            <div class="innovai-tech-author-role">{{ page.author_role }}</div>
+          {% endif %}
+        </div>
+      </div>
+    {% endif %}
+  </header>
+
+  <div class="innovai-tech-prose">
+    {{ content }}
+  </div>
+
+  <footer class="innovai-tech-article-footer">
+    <a href="{{ '/tech-blog/' | relative_url }}" class="innovai-section-link">← All Tech Blog Articles</a>
+  </footer>
+</article>

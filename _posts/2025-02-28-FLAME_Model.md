@@ -2,7 +2,7 @@
 layout: distill
 title: FLAME Model
 description: Learning a model of facial shape and expression from 4D scans
-tags: Avatar
+tags: Vision
 giscus_comments: true
 date: 2025-02-28
 featured: false

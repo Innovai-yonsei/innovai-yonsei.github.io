@@ -2,7 +2,7 @@
 layout: distill
 title: FaceWarehouse
 description:  " FaceWarehouse: a 3D Facial Expression Database for Visual Computing "
-tags: Gen3D
+tags: Vision
 giscus_comments: true
 date: 2025-03-07
 featured: false

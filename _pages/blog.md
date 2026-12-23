@@ -42,7 +42,19 @@ pagination:
           {% assign tag_name = tag %}
           {% assign tag_image = site.data.tag_images[tag] %}
         {% endif %}
-        <a href="{{ tag_name | slugify | prepend: '/blog/tag/' | relative_url }}" class="text-decoration-none">
+        {% assign has_tag_posts = false %}
+        {% for post in site.posts %}
+          {% if post.tags contains tag_name %}
+            {% assign has_tag_posts = true %}
+            {% break %}
+          {% endif %}
+        {% endfor %}
+        {% if has_tag_posts %}
+          {% assign tag_href = tag_name | slugify | prepend: '/blog/tag/' | relative_url %}
+        {% else %}
+          {% assign tag_href = '/seminar/empty/?topic=' | append: tag_name | relative_url %}
+        {% endif %}
+        <a href="{{ tag_href }}" class="text-decoration-none">
           <div class="card h-100 innovai-tag-card">
             {% if tag_image %}
               <img src="{{ tag_image | relative_url }}" class="card-img-top" alt="{{ tag_name }}">
@@ -53,7 +65,7 @@ pagination:
                   <i class="fa-solid fa-brain fa-2x mb-2 text-info"></i>
                 {% when 'Vision' %}
                   <i class="fa-solid fa-eye fa-2x mb-2 text-info"></i>
-                {% when 'Robotics / Physical AI' %}
+                {% when 'Robotics' %}
                   <i class="fa-solid fa-robot fa-2x mb-2 text-info"></i>
                 {% when 'RL' %}
                   <i class="fa-solid fa-diagram-project fa-2x mb-2 text-info"></i>

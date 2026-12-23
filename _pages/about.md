@@ -13,7 +13,7 @@ profile:
 topics:
   - LLM
   - Vision
-  - Robotics / Physical AI
+  - Robotics
 
 selected_papers: false
 social: false

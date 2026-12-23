@@ -1,10 +1,22 @@
 let searchTheme = determineComputedTheme();
 const ninjaKeys = document.querySelector("ninja-keys");
 
-if (searchTheme === "dark") {
-  ninjaKeys.classList.add("dark");
-} else {
-  ninjaKeys.classList.remove("dark");
+if (ninjaKeys) {
+  if (searchTheme === "dark") {
+    ninjaKeys.classList.add("dark");
+  } else {
+    ninjaKeys.classList.remove("dark");
+  }
+
+  // Keep modal clean until the user types a query, then show matching sections
+  ninjaKeys.addEventListener("change", (event) => {
+    const query = event && event.detail && typeof event.detail.search === "string" ? event.detail.search.trim() : "";
+    if (query.length > 0) {
+      ninjaKeys.data = window.__innovaiSearchData || [];
+    } else {
+      ninjaKeys.data = [];
+    }
+  });
 }
 
 const openSearchModal = () => {
@@ -13,5 +25,8 @@ const openSearchModal = () => {
   if ($navbarNav.hasClass("show")) {
     $navbarNav.collapse("hide");
   }
-  ninjaKeys.open();
+  if (ninjaKeys) {
+    ninjaKeys.data = [];
+    ninjaKeys.open();
+  }
 };

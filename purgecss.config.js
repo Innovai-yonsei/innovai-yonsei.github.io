@@ -4,6 +4,12 @@ module.exports = {
   output: "_site/assets/css/",
   skippedContentGlobs: ["_site/assets/**/*.html"],
   safelist: [
+    "innovai-view-more-btn",
+    "innovai-filter-pill",
+    "innovai-tech-card",
+    "is-active",
+    "is-hidden",
+    "is-featured",
     "is-visible",
     "navbar-scrolled",
     "spotlight-active",

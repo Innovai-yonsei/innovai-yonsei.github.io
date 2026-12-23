@@ -150,6 +150,11 @@ collections:
     output: true
   projects:
     output: true
+  techblog:
+    defaults:
+      layout: tech_post
+    output: true
+    permalink: /tech-blog/:path/
 
 # -----------------------------------------------------------------------------
 # Jekyll settings
@@ -254,7 +259,7 @@ jekyll-archives:
   books:
     enabled: [year, tags, categories] # enables year, tag and category archives (remove if you need to disable one of them).
 
-display_tags: ["LLM", "Vision", "Robotics / Physical AI", "RL"] # these tags will be displayed on the front page of your blog
+display_tags: ["LLM", "Vision", "Robotics", "RL"] # these tags will be displayed on the front page of your blog
 
 # -----------------------------------------------------------------------------
 # Jekyll Scholar
