@@ -2,45 +2,31 @@
 layout: about
 title: About
 permalink: /
-subtitle: Official AI Club of the College of Engineering
+full_bleed: true
+subtitle: Think Deeper, Connect Smarter.
 
 profile:
-  align: right
+  align: center
   image: INNOVAI_logo.png
-  image_circular: false # crops the image to make it circular
-  # more_info: >
-  #   <p>VERITAS VOS LIBERABIT</p>
-  #   <p>LIBERABIT VOS VERITAS</p>
-  #   <p>Your City, State 12345</p>
+  image_circular: false
 
-selected_papers: false # includes a list of papers marked as "selected={true}"
-social: false # includes social icons at the bottom of the page
+topics:
+  - LLM
+  - Vision
+  - Robotics / Physical AI
+
+selected_papers: false
+social: false
 
 announcements:
-  enabled: true # includes a list of news items
-  scrollable: true # adds a vertical scroll bar if there are more than 3 news items
-  limit: 5 # leave blank to include all the news in the `_news` folder
+  enabled: true
+  scrollable: false
+  limit: 5
 
 latest_posts:
   enabled: true
-  scrollable: true # adds a vertical scroll bar if there are more than 3 new posts items
-  limit: 3 # leave blank to include all the blog posts
+  scrollable: false
+  limit: 3
 ---
 
-**InnovAI** is the only **AI club** within the **College of Engineering** at <a href="https://www.yonsei.ac.kr">Yonsei University</a>.
-
-<h3>Key Topics</h3>
-<ul>
-  <li>Gen2D</li>
-  <li>Avatar</li>
-  <li>Gen3D</li>
-</ul>
-
-<h3>Activities</h3>
-<ul>
-  <li>Weekly AI seminars</li>
-  <li>Small-group study sessions</li>
-  <li>Monthly guest lecture featuring industry experts</li>
-</ul>
-
-Currently, our members come from the **Departments of Electrical and Electronic Engineering, Mechanical Engineering,** and **Industrial Engineering**, with participation open to **all students within the College of Engineering**. For more information about **InnovAI**, please feel free to contact us at <a href="mailto:innovai.yonsei@gmail.com">innovai.yonsei@gmail.com</a>.
+**InnovAI** is the official **AI club** of the **College of Engineering** at <a href="https://www.yonsei.ac.kr" target="_blank" rel="noopener">Yonsei University</a>. Bringing together students across Electrical & Electronic Engineering, Mechanical Engineering, and Industrial Engineering, we explore frontier AI research and build real-world systems together.

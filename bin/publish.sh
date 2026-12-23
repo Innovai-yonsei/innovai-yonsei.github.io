@@ -38,11 +38,18 @@ fi
 echo "Pushing $AHEAD commit(s) to origin/main..."
 git push origin main
 
-# 4. Watch the Deploy site workflow
-echo "Waiting for GitHub Actions 'Deploy site' workflow to start..."
-sleep 4
+# 4. Watch the Deploy site workflow matching HEAD commit
+HEAD_SHA="$(git rev-parse HEAD)"
+echo "Waiting for GitHub Actions 'Deploy site' workflow ($HEAD_SHA) to start..."
 REPO="Innovai-yonsei/innovai-yonsei.github.io"
-RUN_ID="$("$GH_BIN" run list -R "$REPO" --workflow=deploy.yml --branch=main --limit=1 --json databaseId --jq '.[0].databaseId')"
+RUN_ID=""
+for _ in $(seq 1 15); do
+  RUN_ID="$("$GH_BIN" run list -R "$REPO" --workflow=deploy.yml --branch=main --limit=5 --json databaseId,headSha --jq ".[] | select(.headSha == \"$HEAD_SHA\") | .databaseId" | head -n 1)"
+  if [[ -n "$RUN_ID" && "$RUN_ID" != "null" ]]; then
+    break
+  fi
+  sleep 2
+done
 if [[ -n "$RUN_ID" && "$RUN_ID" != "null" ]]; then
   echo "Watching workflow run $RUN_ID..."
   "$GH_BIN" run watch "$RUN_ID" -R "$REPO" --exit-status

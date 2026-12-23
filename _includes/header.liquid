@@ -1,10 +1,11 @@
 <header>
   <!-- Nav Bar -->
-  <nav id="navbar" class="navbar navbar-light navbar-expand-sm {% if site.navbar_fixed %}fixed-top{% else %}sticky-top{% endif %}" role="navigation">
+  <nav id="navbar" class="navbar navbar-dark navbar-expand-sm innovai-navbar {% if site.navbar_fixed %}fixed-top{% else %}sticky-top{% endif %}" role="navigation">
     <div class="container">
-      {% if page.permalink != '/' %}
-        <a class="navbar-brand title font-weight-lighter" href="{{ site.baseurl }}/">
-          {% if site.title == 'blank' %}
+      <a class="navbar-brand title" href="{{ site.baseurl }}/">
+        <img src="{{ '/assets/img/INNOVAI_logo.png' | relative_url }}" alt="InnovAI" class="innovai-nav-logo">
+        {% if site.title == 'blank' %}
+          <span>
             {% if site.first_name %}
               <span class="font-weight-bold">
                 {{- site.first_name -}}
@@ -16,14 +17,11 @@
             {% if site.last_name %}
               {{- site.last_name -}}
             {% endif %}
-          {% else %}
-            {{- site.title -}}
-          {% endif %}
-        </a>
-      {% elsif site.enable_navbar_social %}
-        <!-- Social Icons -->
-        <div class="navbar-brand social">{% include social.liquid %}</div>
-      {% endif %}
+          </span>
+        {% else %}
+          <span>{{- site.title -}}</span>
+        {% endif %}
+      </a>
       <!-- Navbar Toggle -->
       <button
         class="navbar-toggler collapsed ml-auto"

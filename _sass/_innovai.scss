@@ -1,0 +1,670 @@
+/*******************************************************************************
+ * InnovAI Custom Styles — Interactive AI Lab Aesthetic
+ ******************************************************************************/
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--global-bg-color);
+  color: var(--global-text-color);
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  font-family: "Space Grotesk", "Inter", sans-serif;
+  letter-spacing: -0.02em;
+}
+
+.font-mono-badge {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* -----------------------------------------------------------------------------
+ * Glassmorphism Top Navigation
+ * -------------------------------------------------------------------------- */
+#navbar.innovai-navbar {
+  background: rgba(6, 17, 28, 0.62) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.1) !important;
+  transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+#navbar.innovai-navbar.navbar-scrolled {
+  background: rgba(6, 17, 28, 0.88) !important;
+  border-bottom-color: rgba(56, 189, 248, 0.22) !important;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+}
+
+#navbar.innovai-navbar .navbar-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: #f8fafc !important;
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.innovai-nav-logo {
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  object-fit: cover;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+}
+
+#navbar.innovai-navbar .navbar-nav .nav-link {
+  color: #cbd5e1 !important;
+  font-size: 0.92rem;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+#navbar.innovai-navbar .navbar-nav .nav-item.active > .nav-link,
+#navbar.innovai-navbar .navbar-nav .nav-link:hover {
+  color: var(--global-theme-color) !important;
+}
+
+#navbar.innovai-navbar .navbar-toggler .icon-bar {
+  background-color: #e2e8f0;
+}
+
+/* -----------------------------------------------------------------------------
+ * Full-Bleed Interactive Hero
+ * -------------------------------------------------------------------------- */
+.innovai-hero {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 5.5rem 1.25rem 4.5rem;
+  background:
+    radial-gradient(circle at 50% 40%, rgba(29, 78, 216, 0.16) 0%, transparent 55%),
+    radial-gradient(circle at 50% 50%, rgba(56, 189, 248, 0.08) 0%, transparent 65%),
+    var(--global-bg-color);
+  border-bottom: 1px solid var(--innovai-border-subtle);
+}
+
+#innovai-hero-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  display: block;
+}
+
+.innovai-hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 780px;
+  width: 100%;
+  text-align: center;
+  pointer-events: none;
+}
+
+.innovai-hero-content a,
+.innovai-hero-content button,
+.innovai-hero-content .innovai-topic-pill,
+.innovai-hero-content .innovai-logo-wrap {
+  pointer-events: auto;
+}
+
+.innovai-logo-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  border-radius: 26px;
+  background: rgba(8, 37, 52, 0.72);
+  border: 1px solid rgba(56, 189, 248, 0.32);
+  box-shadow:
+    0 0 40px rgba(56, 189, 248, 0.18),
+    0 20px 45px rgba(0, 0, 0, 0.5);
+  margin-bottom: 1.5rem;
+  transition: transform 0.2s ease-out, box-shadow 0.3s ease;
+  will-change: transform;
+}
+
+.innovai-logo-wrap:hover {
+  box-shadow:
+    0 0 55px rgba(56, 189, 248, 0.3),
+    0 22px 50px rgba(0, 0, 0, 0.6);
+}
+
+.innovai-logo-img {
+  width: 104px;
+  height: 104px;
+  border-radius: 18px;
+  display: block;
+  object-fit: cover;
+}
+
+.innovai-hero-badge {
+  display: inline-block;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--innovai-accent-bright);
+  background: rgba(56, 189, 248, 0.1);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  padding: 0.32rem 0.85rem;
+  border-radius: 999px;
+  margin-bottom: 1rem;
+}
+
+.innovai-hero-title {
+  font-size: clamp(2.6rem, 6vw, 4.25rem);
+  font-weight: 700;
+  line-height: 1.08;
+  margin-bottom: 0.65rem;
+  background: linear-gradient(135deg, #ffffff 30%, #7dd3fc 85%, #38bdf8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.innovai-hero-catchphrase {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(1.2rem, 2.4vw, 1.6rem);
+  font-weight: 500;
+  color: #cbd5e1;
+  margin-bottom: 0.5rem;
+}
+
+.innovai-hero-subtitle {
+  font-size: 0.96rem;
+  color: var(--global-text-color-light);
+  margin-bottom: 1.6rem;
+}
+
+.innovai-topics {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-bottom: 2.25rem;
+}
+
+.innovai-topic-pill {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.82rem;
+  color: #e2e8f0;
+  background: rgba(11, 28, 44, 0.78);
+  border: 1px solid var(--innovai-border-subtle);
+  padding: 0.42rem 0.95rem;
+  border-radius: 999px;
+  backdrop-filter: blur(8px);
+  transition: border-color 0.2s ease, transform 0.2s ease, color 0.2s ease;
+}
+
+.innovai-topic-pill:hover {
+  border-color: var(--innovai-border-accent);
+  color: var(--innovai-accent-bright);
+  transform: translateY(-2px);
+}
+
+.innovai-scroll-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.8rem;
+  color: #94a3b8;
+  text-decoration: none !important;
+  padding: 0.5rem 1.1rem;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  background: rgba(11, 28, 44, 0.5);
+  transition: color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+  animation: innovaiFloat 2.6s ease-in-out infinite;
+}
+
+.innovai-scroll-cue:hover {
+  color: var(--innovai-accent-bright);
+  border-color: var(--innovai-border-accent);
+}
+
+@keyframes innovaiFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(5px);
+  }
+}
+
+/* -----------------------------------------------------------------------------
+ * Landing Sections & Scroll Reveal
+ * -------------------------------------------------------------------------- */
+.innovai-main-sections {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 4.5rem 1.25rem 3rem;
+}
+
+.innovai-section {
+  margin-bottom: 4.5rem;
+}
+
+.innovai-section-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--innovai-border-subtle);
+}
+
+.innovai-section-title {
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: #f8fafc;
+  margin: 0;
+}
+
+.innovai-section-link {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.84rem;
+  color: var(--global-theme-color);
+  text-decoration: none !important;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.innovai-section-link:hover {
+  color: var(--innovai-accent-bright);
+  transform: translateX(3px);
+}
+
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* -----------------------------------------------------------------------------
+ * Notices Modern List
+ * -------------------------------------------------------------------------- */
+.innovai-notice-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.innovai-notice-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.95rem 1.2rem;
+  border-radius: 14px;
+  background: var(--innovai-bg-elevated);
+  border: 1px solid var(--innovai-border-subtle);
+  text-decoration: none !important;
+  transition: border-color 0.25s ease, transform 0.25s ease, background-color 0.25s ease;
+}
+
+.innovai-notice-item:hover {
+  border-color: var(--innovai-border-accent);
+  background: #0f2438;
+  transform: translateX(4px);
+}
+
+.innovai-notice-left {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.innovai-notice-date {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.78rem;
+  color: var(--innovai-accent-bright);
+  background: rgba(56, 189, 248, 0.1);
+  border: 1px solid rgba(56, 189, 248, 0.22);
+  padding: 0.22rem 0.6rem;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
+.innovai-notice-title {
+  color: #f1f5f9;
+  font-weight: 500;
+  font-size: 0.98rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.innovai-notice-arrow {
+  color: #64748b;
+  font-family: "JetBrains Mono", monospace;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.innovai-notice-item:hover .innovai-notice-arrow {
+  color: var(--innovai-accent-bright);
+  transform: translateX(4px);
+}
+
+/* -----------------------------------------------------------------------------
+ * 3-Column Bento Portal Banner (Spotlight Hover)
+ * -------------------------------------------------------------------------- */
+.innovai-bento-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.innovai-bento-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 220px;
+  padding: 1.45rem;
+  border-radius: 18px;
+  background: var(--innovai-bg-elevated);
+  border: 1px solid var(--innovai-border-subtle);
+  text-decoration: none !important;
+  overflow: hidden;
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+.innovai-bento-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(56, 189, 248, 0.14),
+    transparent 60%
+  );
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+}
+
+.innovai-bento-card:hover,
+.innovai-bento-card.spotlight-active {
+  border-color: var(--innovai-border-accent);
+  transform: translateY(-4px);
+}
+
+.innovai-bento-card:hover::before,
+.innovai-bento-card.spotlight-active::before {
+  opacity: 1;
+}
+
+.innovai-bento-top {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.9rem;
+}
+
+.innovai-bento-kicker {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--innovai-accent-bright);
+}
+
+.innovai-bento-count {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.74rem;
+  color: #94a3b8;
+  background: rgba(148, 163, 184, 0.1);
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+}
+
+.innovai-bento-title {
+  position: relative;
+  z-index: 1;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #f8fafc;
+  margin-bottom: 0.45rem;
+}
+
+.innovai-bento-desc {
+  position: relative;
+  z-index: 1;
+  font-size: 0.9rem;
+  color: #94a3b8;
+  margin-bottom: 1rem;
+  line-height: 1.5;
+}
+
+.innovai-bento-thumb {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 86px;
+  border-radius: 10px;
+  object-fit: cover;
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  margin-bottom: 0.75rem;
+}
+
+.innovai-bento-cta {
+  position: relative;
+  z-index: 1;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.82rem;
+  color: var(--global-theme-color);
+}
+
+/* -----------------------------------------------------------------------------
+ * Latest Seminars Cards
+ * -------------------------------------------------------------------------- */
+.innovai-seminar-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.innovai-seminar-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.3rem;
+  border-radius: 16px;
+  background: var(--innovai-bg-elevated);
+  border: 1px solid var(--innovai-border-subtle);
+  text-decoration: none !important;
+  transition: border-color 0.25s ease, transform 0.25s ease, background-color 0.25s ease;
+}
+
+.innovai-seminar-card:hover {
+  border-color: var(--innovai-border-accent);
+  background: #0f2438;
+  transform: translateY(-4px);
+}
+
+.innovai-seminar-date {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.76rem;
+  color: var(--global-text-color-light);
+  margin-bottom: 0.5rem;
+}
+
+.innovai-seminar-title {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 1.12rem;
+  font-weight: 600;
+  color: #f8fafc;
+  margin-bottom: 0.6rem;
+  line-height: 1.35;
+}
+
+.innovai-seminar-excerpt {
+  font-size: 0.88rem;
+  color: #94a3b8;
+  line-height: 1.5;
+  margin-bottom: 0.9rem;
+}
+
+.innovai-seminar-more {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.8rem;
+  color: var(--global-theme-color);
+}
+
+/* -----------------------------------------------------------------------------
+ * Compact About & Contact
+ * -------------------------------------------------------------------------- */
+.innovai-about-card {
+  padding: 1.8rem;
+  border-radius: 18px;
+  background: linear-gradient(145deg, rgba(11, 28, 44, 0.95), rgba(6, 17, 28, 0.95));
+  border: 1px solid var(--innovai-border-subtle);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.innovai-about-text {
+  max-width: 650px;
+}
+
+.innovai-about-text p {
+  color: #cbd5e1;
+  margin-bottom: 1rem;
+  line-height: 1.65;
+}
+
+.innovai-activity-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.innovai-activity-chip {
+  font-size: 0.82rem;
+  color: #cbd5e1;
+  background: rgba(56, 189, 248, 0.08);
+  border: 1px solid rgba(56, 189, 248, 0.2);
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+}
+
+.innovai-contact-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: #06111c !important;
+  background: linear-gradient(135deg, #7dd3fc, #38bdf8);
+  padding: 0.75rem 1.35rem;
+  border-radius: 999px;
+  text-decoration: none !important;
+  box-shadow: 0 6px 24px rgba(56, 189, 248, 0.25);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.innovai-contact-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(56, 189, 248, 0.38);
+}
+
+/* -----------------------------------------------------------------------------
+ * Subpages Dark-Theme Compatibility
+ * -------------------------------------------------------------------------- */
+.card,
+.dropdown-menu {
+  background-color: var(--global-card-bg-color) !important;
+  border-color: var(--innovai-border-subtle) !important;
+  color: var(--global-text-color) !important;
+}
+
+.dropdown-item {
+  color: var(--global-text-color) !important;
+}
+
+.dropdown-item:hover,
+.dropdown-item.active {
+  background-color: rgba(56, 189, 248, 0.14) !important;
+  color: var(--innovai-accent-bright) !important;
+}
+
+.table {
+  color: var(--global-text-color) !important;
+}
+
+.header-bar {
+  border-bottom-color: var(--innovai-border-subtle) !important;
+}
+
+.header-bar h1,
+.post-title {
+  color: #f8fafc;
+}
+
+.post-list li {
+  border-bottom-color: var(--innovai-border-subtle) !important;
+}
+
+pre,
+code {
+  background-color: var(--global-code-bg-color) !important;
+  color: #e2e8f0;
+}
+
+footer.sticky-bottom {
+  background-color: var(--global-footer-bg-color) !important;
+  border-top: 1px solid var(--innovai-border-subtle);
+  padding: 1.5rem 0;
+  color: var(--global-footer-text-color);
+}
+
+/* -----------------------------------------------------------------------------
+ * Responsive Breakpoints
+ * -------------------------------------------------------------------------- */
+@media (max-width: 900px) {
+  .innovai-bento-grid,
+  .innovai-seminar-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 576px) {
+  .innovai-notice-left {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.35rem;
+  }
+
+  .innovai-notice-title {
+    white-space: normal;
+  }
+}

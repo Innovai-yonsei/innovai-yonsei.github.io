@@ -3,4 +3,15 @@ module.exports = {
   css: ["_site/assets/css/*.css"],
   output: "_site/assets/css/",
   skippedContentGlobs: ["_site/assets/**/*.html"],
+  safelist: [
+    "is-visible",
+    "navbar-scrolled",
+    "spotlight-active",
+    "reveal-on-scroll",
+    "innovai-hero",
+    "innovai-navbar",
+    "innovai-bento-card",
+    "innovai-notice-item",
+    "innovai-seminar-card",
+  ],
 };
