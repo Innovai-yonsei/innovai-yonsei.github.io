@@ -159,18 +159,18 @@ ninja.data = [{
           description: "2026/12/22 (Tue) 17:00 D407",
           section: "Projects",handler: () => {
               window.location.href = "/projects/10_project/";
-            },},{id: "projects-kickoff-meeting",
-          title: 'Kickoff Meeting',
+            },},{id: "projects-25-1-orientation",
+          title: '25-1 Orientation',
           description: "2025/02/17 (Mon) 14:00 D403",
           section: "Projects",handler: () => {
               window.location.href = "/projects/1_project/";
-            },},{id: "projects-march-week-1-seminar",
-          title: 'March : Week 1 Seminar',
+            },},{id: "projects-2025-march-week1",
+          title: '2025 March Week1',
           description: "2025/03/07 (Fri) 15:00 D404",
           section: "Projects",handler: () => {
               window.location.href = "/projects/2_project/";
-            },},{id: "projects-march-week-2-seminar",
-          title: 'March : Week 2 Seminar',
+            },},{id: "projects-2025-march-week2",
+          title: '2025 March Week2',
           description: "2025/03/13 (Thu) 19:00 D407",
           section: "Projects",handler: () => {
               window.location.href = "/projects/3_project/";
@@ -179,18 +179,18 @@ ninja.data = [{
           description: "2025/03/20 (Thu) 19:00 대강당",
           section: "Projects",handler: () => {
               window.location.href = "/projects/4_project/";
-            },},{id: "projects-march-week-4-seminar",
-          title: 'March : Week 4 Seminar',
+            },},{id: "projects-2025-march-week4",
+          title: '2025 March Week4',
           description: "2025/03/27 (Thu) 19:00 D407",
           section: "Projects",handler: () => {
               window.location.href = "/projects/5_project/";
-            },},{id: "projects-april-week-1-seminar",
-          title: 'April : Week 1 Seminar',
+            },},{id: "projects-2025-april-week1",
+          title: '2025 April Week1',
           description: "2025/04/03 (Thu) 19:00 D407",
           section: "Projects",handler: () => {
               window.location.href = "/projects/6_project/";
-            },},{id: "projects-april-week-2-seminar",
-          title: 'April : Week 2 Seminar',
+            },},{id: "projects-2025-april-week2",
+          title: '2025 April Week2',
           description: "2025/04/10 (Thu) 19:00 D407",
           section: "Projects",handler: () => {
               window.location.href = "/projects/7_project/";
