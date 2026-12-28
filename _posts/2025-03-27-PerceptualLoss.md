@@ -3,7 +3,7 @@ layout: distill
 title: Perceptual Loss
 description:  "Perceptual Losses for Real-Time Style Transfer and Super-Resolution"
 tags: Vision
-giscus_comments: true
+giscus_comments: false
 date: 2025-03-27
 featured: false
 mermaid:

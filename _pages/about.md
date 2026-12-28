@@ -1,6 +1,6 @@
 ---
 layout: about
-title: About
+title: Home
 permalink: /
 full_bleed: true
 subtitle: Think Deeper, Connect Smarter.

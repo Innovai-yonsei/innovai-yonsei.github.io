@@ -3,7 +3,7 @@ layout: distill
 title: StyleAligned
 description:  " Style Aligned Image Generation via Shared Attention "
 tags: Vision
-giscus_comments: true
+giscus_comments: false
 date: 2025-03-13
 featured: false
 mermaid:

@@ -3,7 +3,7 @@ layout: distill
 title: FaceWarehouse
 description:  " FaceWarehouse: a 3D Facial Expression Database for Visual Computing "
 tags: Vision
-giscus_comments: true
+giscus_comments: false
 date: 2025-03-07
 featured: false
 mermaid:
