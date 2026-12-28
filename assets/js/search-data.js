@@ -3,20 +3,13 @@ const ninja = document.querySelector('ninja-keys');
 
 // store full search index separately so opening modal shows only the search input
 window.__innovaiSearchData = [{
-    id: "nav-about",
-    title: "About",
+    id: "nav-home",
+    title: "Home",
     section: "Navigation",
     handler: () => {
       window.location.href = "/";
     },
-  },{id: "nav-notice",
-          title: "Notice",
-          description: "",
-          section: "Navigation",
-          handler: () => {
-            window.location.href = "/notice/";
-          },
-        },{id: "nav-seminar",
+  },{id: "nav-seminar",
           title: "Seminar",
           description: "",
           section: "Navigation",
@@ -36,6 +29,20 @@ window.__innovaiSearchData = [{
           section: "Navigation",
           handler: () => {
             window.location.href = "/photos/";
+          },
+        },{id: "nav-notice",
+          title: "Notice",
+          description: "",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/notice/";
+          },
+        },{id: "nav-about-us",
+          title: "About Us",
+          description: "Who we are, what we do, and how to join InnovAI.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/about-us/";
           },
         },{id: "post-simclr",
       
