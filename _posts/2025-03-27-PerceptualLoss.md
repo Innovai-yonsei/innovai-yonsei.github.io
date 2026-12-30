@@ -5,6 +5,7 @@ description:  "Perceptual Losses for Real-Time Style Transfer and Super-Resoluti
 tags: Vision
 giscus_comments: false
 date: 2025-03-27
+presenter: Jeonggyun SIM
 featured: false
 mermaid:
   enabled: true

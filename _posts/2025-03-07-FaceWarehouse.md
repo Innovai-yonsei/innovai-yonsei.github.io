@@ -5,6 +5,7 @@ description:  " FaceWarehouse: a 3D Facial Expression Database for Visual Comput
 tags: Vision
 giscus_comments: false
 date: 2025-03-07
+presenter: Hyunjin GANG
 featured: false
 mermaid:
   enabled: true
@@ -57,6 +58,7 @@ toc:
   - name: Background
   - name: Process
   - name: Applications
+  - name: Conclusion
   - name : Conclusion
 
 # Below is an example of injecting additional post-specific styles.

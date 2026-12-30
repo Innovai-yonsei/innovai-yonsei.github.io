@@ -5,6 +5,7 @@ description:  " Style Aligned Image Generation via Shared Attention "
 tags: Vision
 giscus_comments: false
 date: 2025-03-13
+presenter: Seonghun LEE
 featured: false
 mermaid:
   enabled: true

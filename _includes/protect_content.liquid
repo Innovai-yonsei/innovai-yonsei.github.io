@@ -1,0 +1,29 @@
+<!-- Deterrent against casual copying: blocks right-click, drag, selection, copy and print on the article body -->
+<style>
+  d-article {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+  d-article img {
+    pointer-events: none;
+    -webkit-user-drag: none;
+  }
+  @media print {
+    d-article {
+      display: none !important;
+    }
+  }
+</style>
+<script>
+  ["contextmenu", "dragstart", "selectstart", "copy"].forEach(function (type) {
+    document.addEventListener(
+      type,
+      function (event) {
+        var node = event.target.nodeType === 1 ? event.target : event.target.parentElement;
+        if (node && node.closest("d-article")) event.preventDefault();
+      },
+      true
+    );
+  });
+</script>

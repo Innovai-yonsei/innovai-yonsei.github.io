@@ -5,6 +5,7 @@ description: Learning a model of facial shape and expression from 4D scans
 tags: Vision
 giscus_comments: false
 date: 2025-02-28
+presenter: Hyunseo LEE
 featured: false
 mermaid:
   enabled: true
@@ -103,7 +104,7 @@ Presentator : Lee, Hyunseo
 
 <img src="/assets/img/20250228/20250228 FALME 이현서_page-0009.jpg" alt="FLAME Model" style="max-width:100%; height:auto;">
 
-## Temproal Registration
+## Temporal Registration
 
 <img src="/assets/img/20250228/20250228 FALME 이현서_page-0010.jpg" alt="FLAME Model" style="max-width:100%; height:auto;">
 <img src="/assets/img/20250228/20250228 FALME 이현서_page-0011.jpg" alt="FLAME Model" style="max-width:100%; height:auto;">

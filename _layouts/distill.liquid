@@ -59,6 +59,9 @@
     <!-- Content -->
     <div class="post distill">
       <d-title>
+        <nav class="innovai-back-nav" aria-label="Back to seminar list">
+          <a href="{{ '/seminar/' | relative_url }}" class="innovai-back-link">← Back to Seminars</a>
+        </nav>
         <h1>{{ page.title }}</h1>
         <p>{{ page.description }}</p>
       </d-title>
@@ -98,6 +101,10 @@
 
       <d-bibliography src="{{ page.bibliography | prepend: '/assets/bibliography/' | relative_url }}"></d-bibliography>
 
+      <nav class="innovai-back-nav is-bottom" aria-label="Back to seminar list">
+        <a href="{{ '/seminar/' | relative_url }}" class="innovai-back-link">← Back to Seminars</a>
+      </nav>
+
       {% if site.disqus_shortname and page.disqus_comments %}{% include disqus.liquid %}{% endif %}
       {% if site.giscus.repo and page.giscus_comments %}
         {% include giscus.liquid %}
@@ -109,5 +116,8 @@
 
     <!-- JavaScripts -->
     {% include distill_scripts.liquid %}
+    {% if page.protected %}
+      {% include protect_content.liquid %}
+    {% endif %}
   </body>
 </html>
