@@ -44,7 +44,19 @@ window.__innovaiSearchData = [{
           handler: () => {
             window.location.href = "/about-us/";
           },
-        },{id: "post-simclr",
+        },{id: "post-modern-large-language-models",
+      
+        title: "Modern Large Language Models",
+      
+      description: "From Language Modeling to Human-Aligned AI",
+      keywords: "LLM",
+      section: "Seminars",
+      handler: () => {
+        
+          window.location.href = "/blog/2026/Modern_LLM/";
+        
+      },
+    },{id: "post-simclr",
       
         title: "SimCLR",
       
@@ -182,6 +194,11 @@ window.__innovaiSearchData = [{
           description: "2026/12/22 (Tue) 17:00 D407",
           section: "Projects",handler: () => {
               window.location.href = "/projects/10_project/";
+            },},{id: "projects-2026-december-week5",
+          title: '2026 December Week5',
+          description: "2026/12/30 (Wed)",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/11_project/";
             },},{id: "projects-25-1-orientation",
           title: '25-1 Orientation',
           description: "2025/02/17 (Mon) 14:00 D403",
